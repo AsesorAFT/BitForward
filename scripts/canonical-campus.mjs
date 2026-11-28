@@ -3,7 +3,9 @@ export const CANONICAL = 'https://app.afortu.com.mx/academia-bitforward';
 export function destination(path, search='') {
   const url=new URL(CANONICAL), params=new URLSearchParams(search);
   const name=path.split('/').filter(Boolean).pop()||'';
-  if(name==='laboratorio.html'||name==='mercado.html'||name==='simulador.html') {
+  if (name === 'mercado.html') {
+    url.searchParams.set('view', 'btc');
+  } else if(name==='laboratorio.html'||name==='simulador.html') {
     url.searchParams.set('view','tools');
     const tool=params.get('herramienta');
     if(['comparar','riesgo','gas','ficha','bitacora'].includes(tool))url.searchParams.set('tool',tool);
